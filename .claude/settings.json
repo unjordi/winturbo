@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/sesion-inicio.sh\"",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "Cerebro: rehidratando estado del proyecto"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/precompact-volcar-estado.sh\"",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "Cerebro: volcando estado antes de compactar"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/git-branch-guard.sh\"",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "Guard: norma de git"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/merge-squash-guard.sh\"",
+            "shell": "bash",
+            "timeout": 10,
+            "statusMessage": "Guard: squash al mergear"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/confirmar-merge-develop.sh\"",
+            "shell": "bash",
+            "timeout": 15,
+            "statusMessage": "Guard: confirmar antes de integrar a develop"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/recordar-dashboard.sh\"",
+            "shell": "bash"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/dod-verificar.sh\"",
+            "shell": "bash",
+            "timeout": 15,
+            "statusMessage": "DoD: verificando evidencia antes de cerrar"
+          }
+        ]
+      }
+    ]
+  }
+}
